@@ -1,7 +1,7 @@
 # INKREST · 栖墨
 
 <p align="center">
-  <strong>A Local-First, Multi-Agent Long-Form Fiction Writing & Industrial Production Workspace</strong>
+  <strong>A Desktop, Multi-Agent Long-Form Fiction Writing & Industrial Production Workspace</strong>
 </p>
 
 <p align="center">
@@ -85,7 +85,7 @@ Reducing formulaic machine prose requires continuous constraint across the pipel
 - **Human Writing Engine (HWE)**: Protect hand-crafted prose spans against accidental AI overwriting.
 - **Targeted Repair**: Automatically re-draft problematic paragraphs without discarding the whole chapter.
 
-### 3. Local-First & Zero-Leak Privacy
+### 3. On-Device Storage & Zero-Leak Privacy
 - All manuscripts, outlines, revisions, and logs reside **strictly on your local machine**.
 - First-class support for fully offline local models (**Ollama, vLLM, LM Studio**)—zero API costs, zero data exposure.
 - Cryptographically verified project backup and restore.
