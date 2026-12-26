@@ -9,6 +9,7 @@ on:
 
 jobs:
   backend:
+    needs: frontend
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
@@ -16,13 +17,17 @@ jobs:
         python-version: ["3.11", "3.12"]
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: frontend-dist
+          path: web/frontend/dist
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python-version }}
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
-          pip install -r requirements.txt -r requirements-extras.txt pytest pytest-asyncio fastapi httpx ruff
+          pip install -r requirements.txt -r requirements-extras.txt "tokenizers>=0.20,<1.0" pytest pytest-asyncio fastapi httpx ruff
       - name: Run Python static checks
         run: python -m ruff check novel_agent web tests
       - name: Run unit tests (exclude live LLM smoke)
@@ -63,6 +68,11 @@ jobs:
       - name: Build frontend
         working-directory: web/frontend
         run: npm run build
+      - name: Upload frontend dist
+        uses: actions/upload-artifact@v4
+        with:
+          name: frontend-dist
+          path: web/frontend/dist
       - name: Build Electron main process
         working-directory: web/frontend
         run: npm run build:electron
