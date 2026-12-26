@@ -160,7 +160,7 @@ def test_compile_human_writing_prompt_factory(tmp_path: Path):
         genre="都市悬疑",
     )
 
-    assert "[本章文风与去套路约束]" in result if "result" in locals() else "[本章文风与去套路约束]" in block
+    assert "[本章文风与去套路约束]" in block
     assert "避免过长环境描写" in block
     assert "高压对峙" in block
     assert "第三人称限知" in block
