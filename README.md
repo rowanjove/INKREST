@@ -204,6 +204,10 @@ packages/inkrest-plugin-sdk/ # 官方第一方插件 SDK
 
 ---
 
+## 相关项目
+
+- **[Worldara（世界格）](https://github.com/rowanjove/Worldara)**：如果你主要专注于结构化世界观设定、多历法编年史、网格地图与正典因果一致性校验（实验态），可参考 Worldara；长篇正文的多 Agent 工业化生产、质量门禁与全格式出版请使用本工具（栖墨 INKREST）。
+
 ## 📄 开源许可
 
 本项目基于 [Apache License 2.0](LICENSE) 协议开源。

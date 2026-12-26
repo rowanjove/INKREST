@@ -186,6 +186,10 @@ npm run check:bundle
 
 ---
 
+## Related Projects
+
+- **[Worldara](https://github.com/rowanjove/Worldara)**: If you focus primarily on structured worldbuilding, custom calendars, hex/grid maps, and canon consistency rules (experimental), see Worldara. Use INKREST for multi-agent long-form manuscript production, quality gates, and multi-format publishing.
+
 ## 📄 License
 
 Distributed under the [Apache License 2.0](LICENSE).
