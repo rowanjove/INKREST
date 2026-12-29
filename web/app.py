@@ -55,7 +55,7 @@ def _api_docs_enabled() -> bool:
 _docs_enabled = _api_docs_enabled()
 app = FastAPI(
     title="Novel Agent API",
-    version="2.0.2",
+    version="2.1.1",
     lifespan=lifespan,
     docs_url="/docs" if _docs_enabled else None,
     redoc_url="/redoc" if _docs_enabled else None,

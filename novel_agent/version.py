@@ -23,7 +23,7 @@ def get_app_version() -> str:
                 return v
         except OSError:
             pass
-    return "2.1.0"
+    return "2.1.1"
 
 
 APP_VERSION: str = get_app_version()

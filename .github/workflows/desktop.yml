@@ -1,0 +1,36 @@
+name: Windows packages
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: windows-latest
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: web/frontend/package-lock.json
+      - run: python -m pip install -r requirements.txt -r requirements-build.txt "tokenizers>=0.20,<1.0"
+      - run: npm install --no-fund
+        working-directory: web/frontend
+      - run: npm run audit:prod
+        working-directory: web/frontend
+      - run: npm run electron:build -- --publish never
+        working-directory: web/frontend
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: desktop
+          path: |
+            web/frontend/dist-desktop/*.exe
+            web/frontend/dist-desktop/*.blockmap
+            web/frontend/dist-desktop/latest.yml
+          if-no-files-found: error
+          compression-level: 0
